@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b33">
+    <title>Weather Now</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <header>
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">☀</span>
+                <span>Weather Now</span>
+            </div>
+            <form class="search" id="search-form" role="search">
+                <input id="city-input" type="search" placeholder="Search a city..." aria-label="City name" value="London" required>
+                <button id="search-button" type="submit">Search</button>
+            </form>
+        </header>
+
+        <section aria-labelledby="page-title">
+            <p class="eyebrow">Right now</p>
+            <h1 id="page-title">Weather around you</h1>
+            <p class="intro">Current conditions and air quality, at a glance.</p>
+        </section>
+
+        <section class="weather-card" id="weather-card" aria-label="Current weather" aria-live="polite" hidden>
+            <div class="current">
+                <div>
+                    <h2 class="location" id="location">—</h2>
+                    <div class="updated" id="updated">—</div>
+                    <div class="condition">
+                        <img class="weather-icon" id="weather-icon" alt="" hidden>
+                        <span id="condition">—</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="temperature"><span id="temperature">—</span><span>°</span></div>
+                    <div class="feels">Feels like <span id="feels-like">—</span>°</div>
+                </div>
+            </div>
+            <div class="details">
+                <div class="detail">
+                    <div class="detail-label"><span class="detail-icon" aria-hidden="true">💧</span>Humidity</div>
+                    <div class="detail-value" id="humidity">—</div>
+                    <div class="detail-note">Relative humidity</div>
+                </div>
+                <div class="detail">
+                    <div class="detail-label"><span class="detail-icon" aria-hidden="true">💨</span>Wind</div>
+                    <div class="detail-value" id="wind">—</div>
+                    <div class="detail-note" id="wind-direction">—</div>
+                </div>
+                <div class="detail">
+                    <div class="detail-label"><span class="detail-icon" aria-hidden="true">🌧</span>Precipitation</div>
+                    <div class="detail-value" id="precipitation">—</div>
+                    <div class="detail-note">Chance not included in current data</div>
+                </div>
+                <div class="detail">
+                    <div class="detail-label"><span class="detail-icon" aria-hidden="true">🌿</span>Air quality</div>
+                    <div class="detail-value" id="air-quality">—</div>
+                    <div class="detail-note" id="air-quality-note">US EPA index</div>
+                </div>
+            </div>
+        </section>
+        <p class="message" id="message" role="status">Loading weather...</p>
+        <footer>Weather data provided by WeatherAPI.com</footer>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
